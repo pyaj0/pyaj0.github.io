@@ -43,7 +43,7 @@ async function syncPublications() {
   const res = await fetch("https://api.archives-ouvertes.fr/search/?" + params);
   if (!res.ok) throw new Error(res.status);
   const docs = (await res.json()).response.docs;
-  const seen = new Set([...document.querySelectorAll("#pub-list h3, .talks-block h3")].map(h => key(h.textContent)));
+  const seen = new Set([...list.querySelectorAll("h3")].map(h => key(h.textContent)));
   for (const d of docs) {
     const title = [].concat(d.title_s || [])[0];
     if (!title || seen.has(key(title))) continue;
